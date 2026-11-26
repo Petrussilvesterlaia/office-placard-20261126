@@ -34,6 +34,17 @@ def validate(text: str) -> str:
     if "\n" in text or "\r" in text:
         print("error: placard must be exactly one line", file=sys.stderr)
         sys.exit(1)
+    if text != text.strip():
+        print("error: placard must not start or end with a space", file=sys.stderr)
+        sys.exit(1)
+    for ch in text:
+        code = ord(ch)
+        if code < 32 or code == 127:
+            print(
+                "error: placard contains a non-printable control character",
+                file=sys.stderr,
+            )
+            sys.exit(1)
     if len(text) > MAX_LENGTH:
         print(
             "error: placard is %d characters, over the %d limit"
